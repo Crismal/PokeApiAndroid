@@ -444,6 +444,27 @@
         "git-workflow"
       ],
       "attempted": []
+    },
+    {
+      "id": "2026-11-29-sync-integration-and-documents",
+      "recorded_at_utc": "2026-11-29T19:59:15.334617+00:00",
+      "summary": "Synchronize develop and master and publish all pending documentation.",
+      "outcome": "Prepared a shared history containing master, develop, the latest-develop guidance, roadmap, and all prior tracker records. Resolved ledger conflicts, reconciled commit/PR guidance with the replacement AGENTS instructions, and updated roadmap status. Android build, 30 unit tests, lint, seven tracker tests, links, and whitespace checks passed. Application source matches the prior master Filters build; Search remains separate.",
+      "used": [
+        "repo-instructions",
+        "prompt-coaching",
+        "skill-use",
+        "skill-authoring",
+        "task-planning",
+        "primary-agent",
+        "model-recommendation",
+        "repository-inspection",
+        "automated-verification",
+        "local-knowledge",
+        "documentation",
+        "git-workflow"
+      ],
+      "attempted": []
     }
   ]
 }

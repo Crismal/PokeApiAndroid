@@ -56,5 +56,3 @@ See the [model-selection guide and decision diagram](docs/ai-model-guide.md) for
 The [AI capability usage tracker](docs/ai-capabilities.md) records our observed use of skills, agents, tools, and other capabilities. It shows evidence-based percentages and is updated after each user prompt; these numbers measure usage, not mastery or total AI potential.
 
 AI-generated changes still require human review. Review the code, understand the decisions, and check the reported validation before accepting a change.
-
-Completed repository changes automatically end with a focused commit, a pushed GitFlow branch, and a prefilled PR link targeting the appropriate base (normally `develop`). The developer submits the PR manually. Unfinished work or material unanswered questions stay local; an explicit request to keep changes local overrides this default. Tracker-only bookkeeping for conversational questions does not trigger a PR.

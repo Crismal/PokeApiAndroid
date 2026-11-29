@@ -10,11 +10,13 @@ There is **one Gradle module, `:app`**, declared in [settings.gradle.kts](../set
 
 ## Current implementation baseline
 
-Status is measured against the fetched `origin/develop`, not just whether code exists somewhere in Git. These refs were inspected on the review date:
+The 2026-11-29 synchronization brings Home, Filters, caching, the roadmap, and the latest-develop workflow guidance into the same `develop`/`master` baseline. Search remains separate. This synchronization changes documentation and branch integration only; application source is unchanged from the previously implemented Filters build.
 
-- **Integration baseline:** `origin/develop` at `3854a6f` contains the Home list, pagination, Room persistence, and image caching.
-- **Filters implemented elsewhere:** commit `4cfc243`, included in `origin/master` at `16c19c1`, implements the filter sheet and schema 3. That commit is not yet in the integration baseline.
-- **Search implemented elsewhere:** `origin/feature/local-pokemon-search` at `fc06780` implements the local ID/name catalogue and search. It is not yet in `develop` or `master`.
+Before synchronization, these refs were inspected:
+
+- **Previous integration baseline:** `origin/develop` at `3854a6f` contained the Home list, pagination, Room persistence, and image caching.
+- **Filters included by this synchronization:** commit `4cfc243`, included in `origin/master` at `16c19c1`, implements the filter sheet and schema 3. That commit is included in the synchronized baseline.
+- **Search implemented elsewhere:** `origin/feature/local-pokemon-search` at `fc06780` implements the local ID/name catalogue and search. It remains outside the synchronized `develop`/`master` baseline.
 - **Not implemented in the inspected application branches:** sorting, generation selection, card-to-profile navigation, and the About, Stats, and Evolution profile screens.
 
 These are implementation observations, not a fresh runtime test or confirmation that a feature meets every design requirement. Git branch names can move; refresh this baseline when work is integrated.
@@ -29,11 +31,11 @@ Implemented in [MainActivity.kt](../app/src/main/java/com/cristianalmendro/pokea
 
 Implemented in [ui/home](../app/src/main/java/com/cristianalmendro/pokeapi/ui/home): `HomeScreen`, `HomeViewModel`, `HomeUiState`, `PokemonCard`, and `PokemonTypeStyle`.
 
-Home renders IDs, names, type badges, artwork, loading, empty, error, and end states. The ViewModel coordinates 20-item pagination, retry, and duplicate prevention. Search and Filters extend this area on their respective branches. Sorting and generation selection remain to be added.
+Home renders IDs, names, type badges, artwork, loading, empty, error, and end states. The ViewModel coordinates 20-item pagination, retry, and duplicate prevention. Filters is included in this area; Search extends it on its separate feature branch. Sorting and generation selection remain to be added.
 
 ### Domain models and data contracts
 
-Implemented in [data/Pokemon.kt](../app/src/main/java/com/cristianalmendro/pokeapi/data/Pokemon.kt): the current Pokemon model, page model, and repository contract. The integration baseline models card data only. Filters adds size and matching models; the profile screens will need additional models. Keep presentation formatting out of API parsing and filter rules out of composable rendering.
+Implemented in [data/Pokemon.kt](../app/src/main/java/com/cristianalmendro/pokeapi/data/Pokemon.kt): the current Pokemon model, page model, and repository contract. The synchronized baseline includes card data, size fields, and filter matching models; the profile screens will need additional models. Keep presentation formatting out of API parsing and filter rules out of composable rendering.
 
 ### Networking and repository
 
@@ -41,7 +43,7 @@ Implemented in [data](../app/src/main/java/com/cristianalmendro/pokeapi/data): `
 
 ### Persistent storage
 
-Implemented in [data/local](../app/src/main/java/com/cristianalmendro/pokeapi/data/local): `PokemonDatabase`, DAOs, entities, converters, and `RoomPokemonLocalDataSource`. The integration baseline stores card details and ordered pages in schema 1. Search introduces catalogue tables in schema 2; Filters introduces size fields and type-defense caching in schema 3. Their combined migration path still needs integration work.
+Implemented in [data/local](../app/src/main/java/com/cristianalmendro/pokeapi/data/local): `PokemonDatabase`, DAOs, entities, converters, and `RoomPokemonLocalDataSource`. The synchronized baseline stores card details, ordered pages, size fields, and type-defense data in schema 3. The separate Search branch introduces catalogue tables using its earlier schema 2. Their combined migration path still needs integration work.
 
 ### Artwork and HTTP caching
 
@@ -53,7 +55,7 @@ Implemented in [ui/theme](../app/src/main/java/com/cristianalmendro/pokeapi/ui/t
 
 ### Verification and AI collaboration
 
-Existing [unit tests](../app/src/test/java/com/cristianalmendro/pokeapi) cover service, repository, and Home state behavior. Existing [device tests](../app/src/androidTest/java/com/cristianalmendro/pokeapi) cover Home UI, persistence, and image caching. Search and Filters have additional tests on their branches; those results do not replace validation of the combined app.
+Existing [unit tests](../app/src/test/java/com/cristianalmendro/pokeapi) cover service, repository, and Home state behavior. Existing [device tests](../app/src/androidTest/java/com/cristianalmendro/pokeapi) cover Home UI, persistence, and image caching. Filters tests are included; Search has additional tests on its separate branch; those results do not replace validation of the combined app.
 
 [AGENTS.md](../AGENTS.md), [local skills](../.agents/skills), the [API reference](api/pokeapi/README.md), [model guide](ai-model-guide.md), and [capability tracker](ai-capabilities.md) support the learning workflow. They are development resources, not Android runtime modules.
 
@@ -61,7 +63,7 @@ Existing [unit tests](../app/src/test/java/com/cristianalmendro/pokeapi) cover s
 
 - **Home list:** implemented in `develop`; integrate the remaining Home controls and verify combined states.
 - **Search:** implemented on its feature branch; integrate the local catalogue, exact-ID and partial-name matching, retry, and lazy detail loading.
-- **Filters:** implemented on `master`; integrate Types, Weaknesses, Heights, Weights, inclusive Number Range, Reset, and Apply. Preserve the limit of three selections per group and the explicit cached-data scope.
+- **Filters:** included in the synchronized baseline: Types, Weaknesses, Heights, Weights, inclusive Number Range, Reset, and Apply. Preserve the limit of three selections per group and the explicit cached-data scope.
 - **Sorting:** planned sheet with smallest number, highest number, A–Z, and Z–A options shown in the screenshots.
 - **Generations:** planned selection sheet with generation cards. The screenshots show generations I–VIII; confirm whether that is the intended app scope before extending it.
 - **Profile navigation and header:** planned card tap, selected Pokemon identity, artwork, number, types, back navigation, and About/Stats/Evolution tabs.
@@ -73,7 +75,7 @@ Existing [unit tests](../app/src/test/java/com/cristianalmendro/pokeapi) cover s
 
 ### Phase 0 — Repair the integration baseline
 
-- [ ] Bring the already implemented Filters work into `develop` through the agreed GitFlow process. Do not silently treat `master` as the feature base or merge stable branches without authorization.
+- [x] Bring the implemented Filters work and pending documents into the synchronized `develop`/`master` baseline with developer authorization. Ordinary future features still start from `develop`; keeping stable and integration branches identical is not a requirement during ongoing feature development.
 - [ ] Integrate Search while preserving Filters. Resolve the shared Home/ViewModel/repository changes deliberately rather than choosing one branch's files wholesale.
 - [ ] Design and test the combined database schema. A schema-3 installation from Filters may lack search tables; simply registering Search's old 1→2 migration does not upgrade that installation. Preserve existing pages, details, catalogue rows, and image caches across supported upgrade paths.
 - [ ] Reconcile README and local API references with the actual integrated behavior.
