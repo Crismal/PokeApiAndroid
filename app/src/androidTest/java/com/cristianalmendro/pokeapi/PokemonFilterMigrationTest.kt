@@ -16,7 +16,7 @@ import org.junit.Test
 class PokemonFilterMigrationTest {
     @Test fun releasedAndSearchSchemasMigrateWithoutLosingSavedPokemonOrPages() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        for (version in listOf(1, 2)) {
+        for (version in listOf(1, 2, 3)) {
             val name = "filter-migration-${UUID.randomUUID()}.db"
             try {
                 val fixture = InstrumentationRegistry.getInstrumentation().context.assets
@@ -39,7 +39,7 @@ class PokemonFilterMigrationTest {
                     legacy.version = version
                 }
                 val database = Room.databaseBuilder(context, PokemonDatabase::class.java, name)
-                    .addMigrations(PokemonDatabase.MIGRATION_1_3, PokemonDatabase.MIGRATION_2_3).build()
+                    .addMigrations(PokemonDatabase.MIGRATION_1_3, PokemonDatabase.MIGRATION_2_3, PokemonDatabase.MIGRATION_3_4).build()
                 try {
                     val local = RoomPokemonLocalDataSource(database)
                     val pokemon = requireNotNull(local.getPokemon(1))

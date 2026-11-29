@@ -25,11 +25,13 @@ With MVVM, Compose screens display UI state and send user actions to ViewModels.
 
 ## Home
 
-Home displays Pokemon IDs, names, types, and API-provided artwork. It loads 20 Pokemon initially and automatically requests another page near the end of the list. Failed page loads offer retry while preserving previously loaded cards. Search, sorting, generations, and detail navigation remain separate features.
+Home displays Pokemon IDs, names, types, and API-provided artwork. It loads 20 Pokemon initially and automatically requests another page near the end of the list. Failed page loads offer retry while preserving previously loaded cards. Sorting, generations, and detail navigation remain separate features.
 
 The Filters button opens a scrollable sheet with types, weaknesses, heights, weights, and an inclusive ID range. Select up to three options per group; any option within a group matches, while all active groups must match. Apply commits the draft; dismiss discards it. Reset clears the draft, and Apply then restores normal pagination. The range starts at 1–1000 and expands to the highest saved ID if larger. An unrestricted upper bound includes all saved IDs.
 
 Filters operate on all Pokemon details saved in Room, including earlier browsing sessions. They do not search the entire online catalogue. Active filters pause network pagination and display the saved-data coverage. First use of a size filter may refresh missing attributes for matching saved Pokemon; a weakness filter may download and persist type-defense metadata. Once those attributes are saved, filtering works offline. See [filter data contracts](docs/api/pokeapi/filters.md) for size thresholds and weakness calculation.
+
+Search matches partial names or exact IDs (including `#025`) against a complete local Room catalogue. The first search downloads only ID/name references; later queries reuse that index offline. Details and artwork load for composed result rows and reuse existing caches. With Filters active, Search looks within the saved matches. Clearing search restores the Home list. See [search behavior](docs/search.md) for the migration, retry behavior, and manual test steps.
 
 The repository reads saved pages and Pokemon details from Room before requesting the API. Page ordering, next-page cursors, and fetch timestamps survive app restarts. Missing pages are downloaded, stored transactionally, and then read from the database. Detail requests are limited to four at a time and retain the API's list ordering.
 
