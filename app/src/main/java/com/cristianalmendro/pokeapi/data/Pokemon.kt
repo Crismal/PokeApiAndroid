@@ -15,3 +15,7 @@ interface PokemonRepository {
     suspend fun getPage(offset: Int, limit: Int): PokemonPage
     suspend fun getFilteredCache(filters: PokemonFilters): CachedPokemonResult
 }
+
+interface PokemonDetailsRepository {
+    suspend fun getPokemon(id: Int): Pokemon
+}
