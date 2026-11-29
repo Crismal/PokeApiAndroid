@@ -405,6 +405,45 @@
         "git-workflow"
       ],
       "attempted": []
+    },
+    {
+      "id": "2026-11-18-pr15-base-and-conflicts",
+      "recorded_at_utc": "2026-11-18T10:20:38.839498+00:00",
+      "summary": "Explain incorrect PR targets and resolve the latest documentation PR conflicts.",
+      "outcome": "Public GitHub metadata confirms PR15 and merged PR14 target master; prior prepared links specified develop. Local merge-tree confirms no conflicts against develop and ledger-only conflicts against master. GitHub write tools and gh CLI are unavailable; changing PR15 base to develop requires the developer. No integration branch merged or history rewritten.",
+      "used": [
+        "repo-instructions",
+        "prompt-coaching",
+        "skill-use",
+        "primary-agent",
+        "model-recommendation",
+        "repository-inspection",
+        "automated-verification",
+        "local-knowledge",
+        "documentation",
+        "git-workflow"
+      ],
+      "attempted": []
+    },
+    {
+      "id": "2026-11-29-application-modules-roadmap",
+      "recorded_at_utc": "2026-11-29T19:51:49.550096+00:00",
+      "summary": "Document the application modules and phases needed to complete the Pokédex.",
+      "outcome": "Created docs/application-roadmap.md and linked README. Distinguished the single Gradle module, logical areas, branch-specific implementation status, six completion phases, acceptance criteria, and open scope decisions. Local links and whitespace checked; documentation only, no Android build. Changes remain local.",
+      "used": [
+        "repo-instructions",
+        "prompt-coaching",
+        "skill-use",
+        "task-planning",
+        "primary-agent",
+        "model-recommendation",
+        "repository-inspection",
+        "automated-verification",
+        "local-knowledge",
+        "documentation",
+        "git-workflow"
+      ],
+      "attempted": []
     }
   ]
 }
