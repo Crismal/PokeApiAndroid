@@ -465,6 +465,44 @@
         "git-workflow"
       ],
       "attempted": []
+    },
+    {
+      "id": "2026-11-29-run-without-android-studio",
+      "recorded_at_utc": "2026-11-29T20:04:58.543114+00:00",
+      "summary": "Run the app on an Android device without Android Studio.",
+      "outcome": "Built debug 1.0 from develop commit 4377fdf, started Pixel_8a_API_34 in a standalone emulator window, installed with data-preserving adb update, and launched Home. Verified foreground process, no immediate crash output, and loaded Pokemon cards. Android Studio was not opened.",
+      "used": [
+        "repo-instructions",
+        "prompt-coaching",
+        "skill-use",
+        "primary-agent",
+        "model-recommendation",
+        "repository-inspection",
+        "automated-verification",
+        "manual-handoff",
+        "visual-inspection",
+        "local-knowledge",
+        "documentation"
+      ],
+      "attempted": []
+    },
+    {
+      "id": "2026-11-29-search-absence-explanation",
+      "recorded_at_utc": "2026-11-29T20:07:07.996780+00:00",
+      "summary": "Explain why Search is absent from the current branch.",
+      "outcome": "Verified develop at 4377fdf lacks Search integration. Search remains preserved in feature/local-pokemon-search commit fc06780; branch synchronization included master/develop and documents, not this separate feature. Integrating Search still requires combining Home behavior and schema-3 filter storage. No application code changed.",
+      "used": [
+        "repo-instructions",
+        "prompt-coaching",
+        "skill-use",
+        "primary-agent",
+        "model-recommendation",
+        "repository-inspection",
+        "local-knowledge",
+        "documentation",
+        "git-workflow"
+      ],
+      "attempted": []
     }
   ]
 }
