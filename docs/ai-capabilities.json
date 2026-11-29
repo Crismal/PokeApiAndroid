@@ -368,6 +368,43 @@
         "git-workflow"
       ],
       "attempted": []
+    },
+    {
+      "id": "2026-11-18-separate-android-window",
+      "recorded_at_utc": "2026-11-18T09:58:15.420432+00:00",
+      "summary": "Open Android tooling in a separate window.",
+      "outcome": "Confirmed no Android device is currently running and Pixel_8a_API_34 is available. Awaiting clarification between an emulator window and a Terminal with ADB logs.",
+      "used": [
+        "repo-instructions",
+        "prompt-coaching",
+        "skill-use",
+        "primary-agent",
+        "model-recommendation",
+        "repository-inspection",
+        "local-knowledge",
+        "documentation"
+      ],
+      "attempted": []
+    },
+    {
+      "id": "2026-11-18-require-latest-develop",
+      "recorded_at_utc": "2026-11-18T10:13:55.900141+00:00",
+      "summary": "Review existing GitFlow guidance and require the latest develop before every implementation.",
+      "outcome": "Strengthened the existing GitFlow skill and AGENTS.md with mandatory fetch and ancestry checks, synchronization for ongoing branches, PR handoff recheck, and explicit offline/conflict handling. YAML and whitespace checks passed; documentation branch starts from fetched origin/develop.",
+      "used": [
+        "repo-instructions",
+        "prompt-coaching",
+        "skill-use",
+        "skill-authoring",
+        "primary-agent",
+        "model-recommendation",
+        "repository-inspection",
+        "automated-verification",
+        "local-knowledge",
+        "documentation",
+        "git-workflow"
+      ],
+      "attempted": []
     }
   ]
 }
