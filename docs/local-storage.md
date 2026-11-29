@@ -1,5 +1,7 @@
 # Local Pokemon storage
 
+See the [Room database diagram](database-diagram.md) for tables, relationships, and migration paths.
+
 ## What is saved
 
 Room stores the Home data used by the app, rather than every field from the API:

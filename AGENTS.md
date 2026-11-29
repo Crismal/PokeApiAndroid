@@ -37,6 +37,7 @@ This project is a learning environment for exploring AI-assisted software develo
 - Handle loading, empty, success, and error states where applicable to PokeAPI features.
 - For PokeAPI work, apply the [local API reference skill](.agents/skills/pokeapi-local-reference/SKILL.md) and consult [docs/api/pokeapi/README.md](docs/api/pokeapi/README.md) first. Do not reopen the online API documentation during routine implementation; document knowledge gaps and use the skill's explicit refresh workflow when needed.
 - Store Android assets in the appropriate resource directories and use valid Android resource names.
+- Update the [Room database diagram](docs/database-diagram.md) in the same change whenever Room entities, columns, keys, indexes, relationships, schema versions, or migrations change. Compare it with the exported schema in `app/schemas/` and the registered migrations before preparing the PR.
 
 ## Scope, validation, and collaboration
 
